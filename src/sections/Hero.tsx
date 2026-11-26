@@ -76,7 +76,7 @@ export function Hero() {
                 <span key={w} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                   <motion.span
                     className="inline-block"
-                    initial={{ y: '105%', rotate: 6 }}
+                    initial={CALM ? false : { y: '105%', rotate: 6 }}
                     animate={{ y: 0, rotate: 0 }}
                     transition={{ delay: 0.08 + i * 0.07, duration: 0.85, ease: EASE }}
                   >
@@ -87,7 +87,7 @@ export function Hero() {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={CALM ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: CALM ? 0.1 : 0.55, duration: 0.6, ease: EASE }}
               className="mt-4 max-w-[34rem] text-[15.5px] leading-relaxed text-white/85 sm:mt-6 sm:text-[19px]"
@@ -97,7 +97,7 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={CALM ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: CALM ? 0.15 : 0.7, duration: 0.7, ease: EASE }}
               className="mt-6 sm:mt-9"

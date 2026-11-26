@@ -4,7 +4,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { SCREENS } from '@/config/site';
 import { Phone } from '@/components/Phone';
 import { Reactions } from '@/components/Reactions';
-import { DownloadButtons } from '@/components/PlayButton';
+import { DownloadButtons, QrCard } from '@/components/PlayButton';
+import { IS_DESKTOP } from '@/lib/device';
 import { Reveal, RevealWords } from '@/components/motion';
 
 export function Cta({ title = 'Your place in the creator economy starts here.', text = 'Download Fanitt for free and set up your profile in a few minutes.' }: { title?: string; text?: string }) {
@@ -31,6 +32,11 @@ export function Cta({ title = 'Your place in the creator economy starts here.', 
             <Reveal delay={0.3}>
               <DownloadButtons className="mt-8" />
             </Reveal>
+            {IS_DESKTOP && (
+              <Reveal delay={0.4}>
+                <QrCard tone="glass" className="mt-5" />
+              </Reveal>
+            )}
           </div>
           <motion.div style={{ y: phoneY, rotate: phoneRotate }} className="mx-auto -mb-24 w-[58%] max-w-[280px] md:-mb-28 md:w-full">
             <Reactions className="cursor-pointer">

@@ -1,6 +1,6 @@
 // File: src/App.tsx  (fanitt-website)
 import { lazy, Suspense, useEffect } from 'react';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig, motion } from 'framer-motion';
 import { Nav } from '@/components/Nav';
@@ -8,6 +8,7 @@ import { CALM, ScrollProgress } from '@/components/motion';
 import { Footer } from '@/components/Footer';
 import Home from '@/pages/Home';
 import { AuthProvider } from '@/lib/auth';
+import { RouteSeo } from '@/components/usePageTitle';
 
 const Role = lazy(() => import('@/pages/Role'));
 const About = lazy(() => import('@/pages/About'));
@@ -36,14 +37,20 @@ let lenis: Lenis | null = null;
 function SmoothScroll() {
   useEffect(() => {
     if (CALM || !window.matchMedia('(pointer: fine)').matches) return;
-    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -80 } });
+    // Loaded only on desktop, so phones never download it.
     let id = 0;
-    const raf = (t: number) => {
-      lenis?.raf(t);
+    let gone = false;
+    import('lenis').then(({ default: L }) => {
+      if (gone) return;
+      lenis = new L({ lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -80 } });
+      const raf = (t: number) => {
+        lenis?.raf(t);
+        id = requestAnimationFrame(raf);
+      };
       id = requestAnimationFrame(raf);
-    };
-    id = requestAnimationFrame(raf);
+    });
     return () => {
+      gone = true;
       cancelAnimationFrame(id);
       lenis?.destroy();
       lenis = null;
@@ -81,6 +88,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
+          <RouteSeo />
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/creators" element={<Role role="creators" />} />

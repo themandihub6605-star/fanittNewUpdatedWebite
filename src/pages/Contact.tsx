@@ -6,7 +6,6 @@ import { SITE } from '@/config/site';
 import { PageHeader } from '@/components/PageHeader';
 import { Socials } from '@/components/Socials';
 import { cn } from '@/components/cn';
-import { usePageTitle } from '@/components/usePageTitle';
 import { Reveal, Spotlight } from '@/components/motion';
 
 const ROLES = ['Creator', 'Brand', 'Fan', 'Agency', 'Other'] as const;
@@ -17,7 +16,6 @@ const field =
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string };
 
 export default function Contact() {
-  usePageTitle('Contact', 'Get in touch with the Fanitt team.');
   const [form, setForm] = useState({ name: '', email: '', phone: '', role: 'Creator' as (typeof ROLES)[number], message: '', website: '' });
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 

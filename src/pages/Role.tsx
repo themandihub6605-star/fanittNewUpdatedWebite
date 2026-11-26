@@ -5,7 +5,6 @@ import { ROLES, ROLE_PAGES, type RoleKey } from '@/config/roles';
 import { Phone } from '@/components/Phone';
 import { DownloadButtons } from '@/components/PlayButton';
 import { Cta } from '@/sections/Cta';
-import { usePageTitle } from '@/components/usePageTitle';
 import { RevealWords, Spotlight, Stagger, StaggerItem } from '@/components/motion';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -13,7 +12,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function Role({ role }: { role: RoleKey }) {
   const base = ROLES[role];
   const page = ROLE_PAGES[role];
-  usePageTitle(`Fanitt for ${base.label.toLowerCase()}`, page.intro);
 
   return (
     <div key={role}>

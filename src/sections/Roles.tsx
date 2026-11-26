@@ -9,7 +9,7 @@ import {
   Check,
   Gift,
   Heart,
-  IndianRupee,
+  ShoppingBag,
   Lock,
   Megaphone,
   MessageCircle,
@@ -19,7 +19,6 @@ import {
   Star,
   UserRound,
   Users,
-  Video,
   type LucideIcon,
 } from 'lucide-react';
 import { ROLES, type RoleKey } from '@/config/roles';
@@ -82,8 +81,8 @@ function CreatorArt({ tint }: { tint: string }) {
         ))}
         <Person size={92} />
       </div>
-      <Chip icon={Video} tint={tint} className="left-[6%] top-[12%]" delay={0.15}>
-        Paid call · <IndianRupee size={11} className="-mx-1" />/min
+      <Chip icon={ShoppingBag} tint={tint} className="left-[6%] top-[12%]" delay={0.15}>
+        New store sale
       </Chip>
       <Chip icon={Radio} tint={tint} className="right-[6%] top-[28%]" delay={0.3}>
         You’re live
@@ -155,8 +154,8 @@ function FanArt({ tint }: { tint: string }) {
       <Chip icon={MessageCircle} tint={tint} className="left-[6%] top-[14%]" delay={0.15}>
         Loved your reel!
       </Chip>
-      <Chip icon={Video} tint={tint} className="right-[6%] top-[30%]" delay={0.3}>
-        Call booked
+      <Chip icon={Radio} tint={tint} className="right-[6%] top-[30%]" delay={0.3}>
+        Joined a live
       </Chip>
       <Chip icon={Star} tint="text-[#FFB020]" className="bottom-[14%] left-[10%]" delay={0.45}>
         Joined a community

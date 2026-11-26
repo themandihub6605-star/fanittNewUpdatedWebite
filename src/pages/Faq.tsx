@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import { FAQ } from '@/config/faq';
 import { Accordion } from '@/components/Accordion';
 import { PageHeader } from '@/components/PageHeader';
-import { usePageTitle } from '@/components/usePageTitle';
 import { Reveal, Spotlight } from '@/components/motion';
 
 export default function Faq() {
-  usePageTitle('FAQ', 'Answers to common questions about Fanitt.');
   return (
     <>
       <PageHeader title="Questions, answered." intro="Everything people usually ask about Fanitt. Still stuck? Our team is a message away." />

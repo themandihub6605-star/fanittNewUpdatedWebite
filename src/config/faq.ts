@@ -10,7 +10,7 @@ export const FAQ = [
   {
     group: 'Creators',
     items: [
-      { q: 'How do I start earning?', a: 'Open your Fanitt Store from the app. Once it is approved you can switch on paid calls, schedule live sessions, sell digital products and receive FanBox support.' },
+      { q: 'How do I start earning?', a: 'Open your Fanitt Store from the app. Once it is approved you can schedule live sessions, sell digital products and apply to brand campaigns.' },
       { q: 'How do I get paid?', a: 'Your earnings go to your Fanitt wallet. You can withdraw them to your bank account from the wallet screen.' },
       { q: 'What does verified mean?', a: 'Our team has checked your profile and documents. Verified creators get a badge and are easier for brands to trust.' },
     ],

@@ -1,0 +1,73 @@
+{
+  "site": "https://fanitt.com",
+  "image": "/og.jpg",
+  "pages": {
+    "/": {
+      "title": "Fanitt — Where creators, brands and fans meet",
+      "description": "Fanitt is one app for India's creator economy. Creators earn from brand campaigns and their own store, brands hire verified creators with escrow payments, and fans get closer to the people they follow.",
+      "h1": "Where creators, brands and fans meet.",
+      "body": "Fanitt is one app for India's creator economy. Creators earn from brand campaigns and their own Fanitt Store, brands hire verified creators with payments held safely in escrow, and fans get closer to the creators they follow through chat, live sessions and communities."
+    },
+    "/creators": {
+      "title": "For creators — earn from brands and your own store | Fanitt",
+      "description": "Apply to paid and barter brand campaigns, open your Fanitt Store, go live and sell digital products. Payments are held in escrow and land in your Fanitt wallet.",
+      "h1": "Your talent. Your store. Your income.",
+      "body": "Fanitt gives every creator a home for their audience, a store for their work, and a direct line to brands that pay. Apply to brand campaigns, go live for your followers, sell digital products and withdraw to your bank."
+    },
+    "/brands": {
+      "title": "For brands — hire verified creators with escrow | Fanitt",
+      "description": "Post an influencer campaign, choose verified creators by city and category, and pay only when you approve the work. Every payment is protected by escrow.",
+      "h1": "Find the right creators. Pay only for work you approve.",
+      "body": "Run influencer campaigns from your phone — from the brief to the final post. Post a paid or barter campaign, compare proposals from verified creators, and release payment from escrow only when you approve the work."
+    },
+    "/fans": {
+      "title": "For fans — get closer to the creators you follow | Fanitt",
+      "description": "Follow creators, chat with them, join their live sessions and find communities of people who love the same things.",
+      "h1": "The creators you love, one tap away.",
+      "body": "Follow creators, chat with them, join their live sessions and meet people who share your interests in Fanitt communities."
+    },
+    "/agencies": {
+      "title": "For agencies — grow with the creators you bring | Fanitt",
+      "description": "Get your own referral code, bring creators onto Fanitt, track who joined and earn commission as they grow.",
+      "h1": "Grow with the creators you bring.",
+      "body": "Agencies get a referral code to share with every creator they manage, see who joined, and earn a share of the earnings from the creators they referred."
+    },
+    "/about": {
+      "title": "About Fanitt — built in India for the people who create",
+      "description": "Fanitt is built in Bengaluru for India's creator economy, bringing creators, brands, fans and agencies into one app.",
+      "h1": "Built in India, for the people who create.",
+      "body": "Fanitt brings creators, brands, fans and agencies into one app — so making a living from your talent feels simple, safe and fair."
+    },
+    "/contact": {
+      "title": "Contact Fanitt",
+      "description": "Get in touch with the Fanitt team by email or phone. We are based in Bengaluru, Karnataka.",
+      "h1": "Contact Fanitt",
+      "body": "Questions, ideas or a brand to grow? Write to info@fanitt.com or call +91 92014 69274."
+    },
+    "/faq": {
+      "title": "FAQ — questions about Fanitt, answered",
+      "description": "Answers to common questions about Fanitt: getting started, earning as a creator, brand campaigns, escrow payments and safety.",
+      "h1": "Questions, answered.",
+      "body": "Everything people usually ask about Fanitt."
+    },
+    "/privacy": {
+      "title": "Privacy Policy | Fanitt",
+      "description": "How Fanitt collects, uses and protects your personal data.",
+      "h1": "Privacy Policy",
+      "body": "How Fanitt collects, uses and protects your personal data."
+    },
+    "/terms": {
+      "title": "Terms of Use | Fanitt",
+      "description": "The terms that apply when you use the Fanitt app and website.",
+      "h1": "Terms of Use",
+      "body": "The terms that apply when you use the Fanitt app and website."
+    },
+    "/refunds": {
+      "title": "Refund & Cancellation Policy | Fanitt",
+      "description": "Fanitt's refund and cancellation policy for plans, purchases and campaign payments.",
+      "h1": "Refund & Cancellation Policy",
+      "body": "Fanitt's refund and cancellation policy for plans, purchases and campaign payments."
+    }
+  },
+  "noindex": ["/login", "/account", "/delete-account", "/pro", "/connect"]
+}

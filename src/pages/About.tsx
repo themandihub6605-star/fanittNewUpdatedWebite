@@ -3,7 +3,6 @@ import { SCREENS, SITE } from '@/config/site';
 import { Phone } from '@/components/Phone';
 import { PageHeader } from '@/components/PageHeader';
 import { Cta } from '@/sections/Cta';
-import { usePageTitle } from '@/components/usePageTitle';
 import { motion } from 'framer-motion';
 import { Parallax, Reveal, RevealWords, Spotlight, Stagger, StaggerItem } from '@/components/motion';
 
@@ -14,7 +13,6 @@ const BELIEFS = [
 ];
 
 export default function About() {
-  usePageTitle('About', 'Fanitt is built in Bengaluru for India’s creator economy.');
   return (
     <>
       <PageHeader

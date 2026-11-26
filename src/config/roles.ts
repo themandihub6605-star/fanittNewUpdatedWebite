@@ -17,11 +17,11 @@ export const ROLES: Record<
   creators: {
     label: 'Creators',
     title: 'Turn your audience into income',
-    line: 'Open your Fanitt Store, sell your time and your work, and get hired by brands — without juggling five apps.',
+    line: 'Open your Fanitt Store, sell your work, and get hired by brands — without juggling five apps.',
     screen: SCREENS.home,
     scroll: SCROLLS.home,
     points: [
-      { title: 'Paid calls', text: 'Audio and video calls at a per-minute rate you set, or free when you want.' },
+      { title: 'Your own store', text: 'One link for everything you sell, with payments straight to your wallet.' },
       { title: 'Live sessions', text: 'Go live for your followers or your community, free or with a ticket.' },
       { title: 'Digital products & FanBox', text: 'Sell guides, presets and more, and let fans support you directly.' },
       { title: 'Brand campaigns', text: 'Apply to paid and barter campaigns and get paid through escrow.' },
@@ -42,11 +42,11 @@ export const ROLES: Record<
   fans: {
     label: 'Fans',
     title: 'Get closer to the creators you follow',
-    line: 'Follow, chat, call and join live sessions with creators — and find people who love the same things.',
+    line: 'Follow, chat and join live sessions with creators — and find people who love the same things.',
     screen: SCREENS.feed,
     points: [
       { title: 'Follow & chat', text: 'Message creators and keep up with their posts in your feed.' },
-      { title: 'Book a call', text: 'Talk one-on-one at the creator’s own rate, or free when they offer it.' },
+      { title: 'Your feed', text: 'Reels and posts from the creators you follow, in one place.' },
       { title: 'Join live sessions', text: 'Watch and take part in live sessions from your phone.' },
       { title: 'Communities', text: 'Join groups around travel, fitness, tech, food and more.' },
     ],
@@ -78,12 +78,12 @@ export const ROLE_PAGES: Record<
 > = {
   creators: {
     headline: 'Your talent. Your store. Your income.',
-    intro: 'Fanitt gives every creator a home for their audience, a store for their time and work, and a direct line to brands that pay.',
+    intro: 'Fanitt gives every creator a home for their audience, a store for their work, and a direct line to brands that pay.',
     secondScreen: SCREENS.profile,
     steps: [
       { title: 'Sign up as a creator', text: 'Pick your categories and add your social links.' },
       { title: 'Get verified', text: 'Upload your details once. Our team reviews them.' },
-      { title: 'Open your Fanitt Store', text: 'Set call rates, schedule lives and add products.' },
+      { title: 'Open your Fanitt Store', text: 'Schedule lives and add your products.' },
       { title: 'Earn and withdraw', text: 'Money lands in your wallet and goes to your bank.' },
     ],
     extras: [
@@ -114,12 +114,12 @@ export const ROLE_PAGES: Record<
   },
   fans: {
     headline: 'The creators you love, one tap away.',
-    intro: 'Follow creators, talk to them, join their live sessions and meet people who share your interests.',
+    intro: 'Follow creators, chat with them, join their live sessions and meet people who share your interests.',
     secondScreen: SCREENS.messages,
     steps: [
       { title: 'Sign up as a fan', text: 'It takes a minute and it is free.' },
       { title: 'Follow creators', text: 'Find them by name or browse by category.' },
-      { title: 'Chat, call or join a live', text: 'Free or paid, as the creator sets it.' },
+      { title: 'Chat or join a live', text: 'Message creators and join their live sessions.' },
       { title: 'Join communities', text: 'Find your people and talk every day.' },
     ],
     extras: [

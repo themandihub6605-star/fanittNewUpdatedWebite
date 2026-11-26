@@ -43,7 +43,7 @@ function PhoneBack({ title, line }: { title: string; line: string }) {
 
       {/* logo + what this screen is */}
       <div className="absolute inset-x-[10%] top-[40%] flex flex-col items-center text-center">
-        <img src="/logo.png" alt="" className="w-[62%] brightness-0 invert" draggable={false} />
+        <img src="/logo.webp" alt="" className="w-[62%] brightness-0 invert" draggable={false} />
         <span className="mt-4 h-px w-10 bg-white/40" />
         <p className="mt-4 font-display text-[19px] font-extrabold leading-tight tracking-[-0.03em] text-white sm:text-[22px]">{title}</p>
         <p className="mt-1.5 font-sans text-[11.5px] font-medium leading-snug text-white/75 sm:text-[12.5px]">{line}</p>

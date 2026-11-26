@@ -7,7 +7,8 @@ export const SITE = {
   phone: '+91 92014 69274',
   phoneHref: 'tel:+919201469274',
   city: 'Bengaluru, Karnataka',
-  playStore: 'https://play.google.com/store/apps/details?id=fanitt.comapp.fanittapp',
+  // utm tags show up in Play Console → Acquisition, so we can see installs that came from the website.
+  playStore: 'https://play.google.com/store/apps/details?id=fanitt.comapp.fanittapp&referrer=utm_source%3Dfanitt.com%26utm_medium%3Dwebsite',
   // Contact form posts here (backend → saved for the admin panel).
   apiBase: (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'https://api.fanitt.com/api',
   // Public Razorpay key (rzp_live_…) — only needed for paid live-session bookings on the website.

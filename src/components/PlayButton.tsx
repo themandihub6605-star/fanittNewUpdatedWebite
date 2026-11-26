@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SITE } from '@/config/site';
+import { IS_ANDROID } from '@/lib/device';
 import { cn } from './cn';
 import { Magnetic } from './motion';
 
@@ -62,7 +63,7 @@ export function PlayButton({ tone = 'dark', className }: { tone?: Tone; classNam
     <Magnetic>
       <a href={SITE.playStore} target="_blank" rel="noopener noreferrer" className={cn(base, TONES[tone], className)}>
         <Shine />
-        <PlayMark className="h-6 w-6 transition-transform duration-500 group-hover:rotate sm:h-7 sm:w-7-[-8deg] group-hover:scale-110" />
+        <PlayMark className="h-6 w-6 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 sm:h-7 sm:w-7" />
         <span className="flex flex-col text-left leading-none">
           <span className={cn('text-[11px] font-medium', SUB[tone])}>Get it on</span>
           <span className="mt-1 text-[16.5px] font-bold tracking-[-0.01em] sm:text-[19px]">Google Play</span>
@@ -158,7 +159,28 @@ export function DownloadButtons({ tone = 'dark', className, full }: { tone?: Ton
   return (
     <div className={cn('flex flex-wrap items-center gap-2.5 sm:gap-3', className)}>
       <PlayButton tone={tone} className={full ? 'w-full justify-center' : undefined} />
-      <AppStoreButton tone={tone} className={full ? 'w-full justify-center' : undefined} />
+      {/* Android phones only need the Play button. */}
+      {!IS_ANDROID && <AppStoreButton tone={tone} className={full ? 'w-full justify-center' : undefined} />}
+    </div>
+  );
+}
+/** QR code that opens the Play Store listing — shown on laptops/desktops. */
+export function QrCard({ tone = 'light', className }: { tone?: 'light' | 'glass'; className?: string }) {
+  return (
+    <div
+      className={cn(
+        'inline-flex shrink-0 items-center gap-3.5 whitespace-nowrap rounded-2xl p-2.5 pr-5',
+        tone === 'light' ? 'bg-white text-ink shadow-[0_14px_30px_-14px_rgba(14,22,48,0.35)] ring-1 ring-ink/[0.06]' : 'bg-white/15 text-white ring-1 ring-white/30',
+        className,
+      )}
+    >
+      <span className="rounded-xl bg-white p-2">
+        <img src="/qr-play.svg" alt="QR code to download Fanitt on Google Play" width={76} height={76} className="h-[76px] w-[76px]" />
+      </span>
+      <span className="leading-tight">
+        <span className="block text-[14.5px] font-bold">Scan to get the app</span>
+        <span className={cn('mt-1 block text-[12.5px]', tone === 'light' ? 'text-ink-mute' : 'text-white/75')}>Point your phone camera here</span>
+      </span>
     </div>
   );
 }

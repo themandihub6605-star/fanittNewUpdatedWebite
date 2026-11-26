@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Hero } from '@/sections/Hero';
 import { Roles } from '@/sections/Roles';
-import { usePageTitle } from '@/components/usePageTitle';
 
 // Below the first screen — their code loads after the hero is on screen.
 const Store = lazy(() => import('@/sections/Store').then((m) => ({ default: m.Store })));
@@ -13,7 +12,6 @@ const HomeFaq = lazy(() => import('@/sections/HomeFaq').then((m) => ({ default: 
 const Cta = lazy(() => import('@/sections/Cta').then((m) => ({ default: m.Cta })));
 
 export default function Home() {
-  usePageTitle();
   return (
     <>
       <Hero />

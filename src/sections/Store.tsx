@@ -1,7 +1,7 @@
 // File: src/sections/Store.tsx  (fanitt-website)
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion';
-import { BookOpen, Check, Copy, Eye, Gift, Heart, IndianRupee, Link2, Mic, MousePointer2, Package, PhoneOff, Radio, ShoppingBag, UserRound, Video, Wallet } from 'lucide-react';
+import { BookOpen, Check, Copy, Eye, Gift, Heart, IndianRupee, Link2, Megaphone, MousePointer2, Package, Radio, ShoppingBag, UserRound, Wallet, type LucideIcon } from 'lucide-react';
 import { Reveal, RevealWords, Spotlight } from '@/components/motion';
 import { cn } from '@/components/cn';
 
@@ -38,24 +38,8 @@ function Coin({ size = 28 }: { size?: number }) {
   );
 }
 
-function Timer({ start = 0 }: { start?: number }) {
-  const [s, setS] = useState(0);
-  useEffect(() => {
-    let tick: number | undefined;
-    const begin = window.setTimeout(() => {
-      setS(1);
-      tick = window.setInterval(() => setS((v) => v + 1), 1000);
-    }, start);
-    return () => {
-      window.clearTimeout(begin);
-      if (tick) window.clearInterval(tick);
-    };
-  }, [start]);
-  return <>{`${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`}</>;
-}
-
 /** Card: icon + title, the moving picture, one line under it. */
-function Tile({ icon: Icon, title, text, children }: { icon: typeof Video; title: string; text: string; children: ReactNode }) {
+function Tile({ icon: Icon, title, text, children }: { icon: LucideIcon; title: string; text: string; children: ReactNode }) {
   return (
     <Spotlight tone="dark" tilt={4} className="flex h-full flex-col rounded-[24px] border border-white/[0.08] bg-white/[0.035] p-3 transition-colors duration-500 hover:border-flame/40">
       <div className="relative h-[176px] shrink-0 overflow-hidden rounded-[18px] bg-black/25 ring-1 ring-white/[0.06]">{children}</div>
@@ -72,49 +56,40 @@ function Tile({ icon: Icon, title, text, children }: { icon: typeof Video; title
 
 const springy = { type: 'spring', stiffness: 300, damping: 20 } as const;
 
-/* ---------- 1. paid calls ---------- */
+/* ---------- 1. brand campaigns ---------- */
 
-function CallVisual() {
+function CampaignVisual() {
+  const steps = ['Proposal sent', 'Brand accepted', 'Paid to wallet'];
   return (
-    <Loop ms={11000}>
+    <Loop ms={9000}>
       {() => (
-        <div className="relative h-full overflow-hidden bg-[linear-gradient(140deg,#FF8A3D,#E23D0B_60%,#9A2A06)]">
+        <div className="relative h-full overflow-hidden bg-[linear-gradient(140deg,#FF8A3D,#E23D0B_60%,#9A2A06)] p-3">
           <span className="absolute -left-6 -top-6 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 ring-4 ring-white/25 backdrop-blur">
-              <UserRound size={30} className="text-white" />
+          <motion.div
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2, ...springy }}
+            className="relative flex items-center gap-2 rounded-xl bg-white p-2 text-ink shadow-lg"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-flame-soft text-flame"><Megaphone size={15} /></span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[11.5px] font-bold">Reel for a skincare brand</span>
+              <span className="block text-[10px] text-ink-mute">Paid campaign · Escrow</span>
             </span>
-          </div>
-          {[0, 1, 2].map((i) => (
-            <motion.span
-              key={i}
-              initial={{ scale: 0.6, opacity: 0 }}
-              animate={{ scale: [0.6, 1.9], opacity: [0.6, 0] }}
-              transition={{ duration: 1.4, delay: i * 0.45, repeat: 1 }}
-              className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/70"
-            />
-          ))}
-          {/* fan in the corner */}
-          <span className="absolute right-2.5 top-2.5 flex h-12 w-10 items-center justify-center rounded-lg bg-[#0E1630]/80 ring-1 ring-white/20">
-            <UserRound size={16} className="text-white/80" />
-          </span>
-          <div className="absolute left-2.5 top-2.5">
-            <motion.span initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: 2.6, duration: 0.2 }} className="absolute whitespace-nowrap rounded-full bg-black/35 px-2 py-0.5 text-[10.5px] font-bold text-white backdrop-blur">
-              Ringing…
-            </motion.span>
-            <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.8, ...springy }} className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-black/35 px-2 py-0.5 text-[10.5px] font-bold text-white backdrop-blur">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              <Timer start={2800} />
-            </motion.span>
-          </div>
-          <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between">
-            <span className="flex gap-1.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur"><Mic size={12} /></span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-rose text-white"><PhoneOff size={12} /></span>
-            </span>
-            <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3, ...springy }} className="flex items-center gap-0.5 rounded-full bg-white px-2 py-1 text-[10.5px] font-extrabold text-ink">
-              <IndianRupee size={10} strokeWidth={3} /> per min
-            </motion.span>
+          </motion.div>
+          <div className="relative mt-3 space-y-1.5">
+            {steps.map((t, i) => (
+              <motion.div
+                key={t}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.9 + i * 0.9, ...springy }}
+                className="flex items-center gap-2 rounded-lg bg-black/20 px-2 py-1.5 text-[11px] font-bold text-white"
+              >
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-flame"><Check size={10} strokeWidth={3.5} /></span>
+                {t}
+              </motion.div>
+            ))}
           </div>
         </div>
       )}
@@ -319,7 +294,7 @@ function AffiliateVisual() {
 /* ---------- wallet strip ---------- */
 
 const SOURCES = [
-  { icon: Video, label: 'Calls' },
+  { icon: Megaphone, label: 'Campaigns' },
   { icon: Radio, label: 'Live' },
   { icon: Package, label: 'Products' },
   { icon: Gift, label: 'FanBox' },
@@ -376,7 +351,7 @@ export function Store() {
   const glow = useTransform(scrollYProgress, [0, 0.5, 1], [0.3, 1, 0.3]);
 
   const tiles = [
-    { icon: Video, title: 'Paid calls', text: 'Audio and video calls at your own per-minute rate.', v: <CallVisual /> },
+    { icon: Megaphone, title: 'Brand campaigns', text: 'Apply to paid campaigns, money held safely in escrow.', v: <CampaignVisual /> },
     { icon: Radio, title: 'Live sessions', text: 'Go live for followers or a community, free or paid.', v: <LiveVisual /> },
     { icon: Package, title: 'Digital products', text: 'E-books, presets and courses, kept in buyers’ library.', v: <ProductVisual /> },
     { icon: Gift, title: 'FanBox', text: 'Fans send support and gifts straight to you.', v: <FanBoxVisual /> },

@@ -6,7 +6,8 @@ import { LogIn, Menu, X } from 'lucide-react';
 import { NAV, SITE } from '@/config/site';
 import { useAuth } from '@/lib/auth';
 import { Logo } from './Logo';
-import { DownloadButtons } from './PlayButton';
+import { DownloadButtons, QrCard } from './PlayButton';
+import { IS_DESKTOP } from '@/lib/device';
 import { Magnetic } from './motion';
 import { cn } from './cn';
 
@@ -97,7 +98,8 @@ export function Nav() {
                 <LogIn size={16} /> Log in
               </Link>
             )}
-            <Magnetic className="hidden sm:inline-block">
+            <div className="group/dl relative hidden sm:inline-block">
+            <Magnetic>
               <a
                 href={SITE.playStore}
                 target="_blank"
@@ -108,6 +110,13 @@ export function Nav() {
                 <span className="relative">Download app</span>
               </a>
             </Magnetic>
+            {/* laptops: hover shows a QR code to scan with the phone */}
+            {IS_DESKTOP && (
+              <div className="pointer-events-none invisible absolute right-0 top-[calc(100%+10px)] z-50 w-max translate-y-1 opacity-0 transition-all duration-300 group-hover/dl:pointer-events-auto group-hover/dl:visible group-hover/dl:translate-y-0 group-hover/dl:opacity-100">
+                <QrCard />
+              </div>
+            )}
+            </div>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}

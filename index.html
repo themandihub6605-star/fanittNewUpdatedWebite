@@ -1,16 +1,81 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Fanitt — Where creators, brands and fans meet</title>
-    <meta name="description" content="Fanitt is one app for India's creators, brands and fans. Sell paid calls and live sessions, run brand campaigns with escrow payments, and grow your community." />
+    <meta name="description" content="Fanitt is one app for India's creator economy. Creators earn from brand campaigns and their own store, brands hire verified creators with escrow payments, and fans get closer to the people they follow." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://fanitt.com/" />
     <meta name="theme-color" content="#FF5A1F" />
-    <meta property="og:title" content="Fanitt — Where creators, brands and fans meet" />
-    <meta property="og:description" content="Paid calls, live sessions, brand campaigns and communities — in one app." />
-    <meta property="og:image" content="/og.png" />
+    <meta name="application-name" content="Fanitt" />
+    <meta name="google-play-app" content="app-id=fanitt.comapp.fanittapp" />
+
+    <meta property="og:site_name" content="Fanitt" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://fanitt.com/" />
+    <meta property="og:title" content="Fanitt — Where creators, brands and fans meet" />
+    <meta property="og:description" content="Fanitt is one app for India's creator economy. Creators earn from brand campaigns and their own store, brands hire verified creators with escrow payments, and fans get closer to the people they follow." />
+    <meta property="og:image" content="https://fanitt.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fanitt — one app for creators, brands and fans" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@fanittlive" />
+    <meta name="twitter:title" content="Fanitt — Where creators, brands and fans meet" />
+    <meta name="twitter:description" content="Fanitt is one app for India's creator economy. Creators earn from brand campaigns and their own store, brands hire verified creators with escrow payments, and fans get closer to the people they follow." />
+    <meta name="twitter:image" content="https://fanitt.com/og.jpg" />
+
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="preconnect" href="https://api.fanitt.com" crossorigin />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://fanitt.com/#org",
+            "name": "Fanitt",
+            "legalName": "Rago VRadicals LLP",
+            "url": "https://fanitt.com/",
+            "logo": "https://fanitt.com/logo.png",
+            "email": "info@fanitt.com",
+            "telephone": "+91-92014-69274",
+            "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN" },
+            "sameAs": [
+              "https://www.instagram.com/fanitt.live/",
+              "https://www.youtube.com/@FanittLive",
+              "https://www.linkedin.com/company/142918157",
+              "https://www.facebook.com/profile.php?id=61591263694235",
+              "https://x.com/fanittlive",
+              "https://www.threads.com/@fanitt.live"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://fanitt.com/#website",
+            "name": "Fanitt",
+            "url": "https://fanitt.com/",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://fanitt.com/#org" }
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Fanitt",
+            "operatingSystem": "Android",
+            "applicationCategory": "BusinessApplication",
+            "description": "One app for India's creator economy: brand campaigns with escrow payments, creator stores, live sessions and communities.",
+            "installUrl": "https://play.google.com/store/apps/details?id=fanitt.comapp.fanittapp",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+            "publisher": { "@id": "https://fanitt.com/#org" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -172,7 +172,7 @@ export function Footer() {
           <div className="grid gap-12 py-14 lg:grid-cols-[1.1fr_2fr]">
             <Reveal>
               <span className="inline-flex rounded-2xl bg-white px-4 py-3 shadow-[0_14px_30px_-14px_rgba(255,90,31,0.6)]">
-                <img src="/logo.png" alt="Fanitt" className="h-8 w-auto" />
+                <img src="/logo.webp" alt="Fanitt" width={600} height={146} className="h-8 w-auto" />
               </span>
               <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-white/55">
                 One app for India&apos;s creators, the brands that hire them and the fans who follow them.
