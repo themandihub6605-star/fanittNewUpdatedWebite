@@ -27,7 +27,8 @@ function setTag(html, re, replacement) {
 }
 
 function pageHtml(path, page, extraHead = '') {
-  const url = seo.site + (path === '/' ? '/' : path);
+  // Server adds a trailing slash to page folders (/brands → /brands/), so that's the address we publish.
+  const url = seo.site + (path === '/' ? '/' : path + '/');
   const t = esc(page.title);
   const d = esc(page.description);
   let h = template;
@@ -63,7 +64,7 @@ for (const [path, page] of Object.entries(seo.pages)) {
   const file = path === '/' ? join(dist, 'index.html') : join(dist, path.slice(1), 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
-  urls.push(`  <url><loc>${seo.site}${path}</loc><lastmod>${today}</lastmod><priority>${path === '/' ? '1.0' : path.length < 11 ? '0.8' : '0.5'}</priority></url>`);
+  urls.push(`  <url><loc>${seo.site}${path === '/' ? '/' : path + '/'}</loc><lastmod>${today}</lastmod><priority>${path === '/' ? '1.0' : path.length < 11 ? '0.8' : '0.5'}</priority></url>`);
 }
 
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

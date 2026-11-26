@@ -36,7 +36,7 @@ export function RouteSeo() {
     const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
     const page = PAGES[path] ?? HOME;
     apply(page.title, page.description);
-    const url = SEO.site + (path === '/' ? '/' : path);
+    const url = SEO.site + (path === '/' ? '/' : path + '/');
     setMeta('link[rel="canonical"]', 'href', url);
     setMeta('meta[property="og:url"]', 'content', url);
     const hidden = SEO.noindex.some((p) => path === p || path.startsWith(p + '/'));
