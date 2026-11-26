@@ -1,9 +1,10 @@
 // File: src/App.tsx  (fanitt-website)
 import { lazy, Suspense, useEffect } from 'react';
+import Lenis from 'lenis';
 import { Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import { Nav } from '@/components/Nav';
-import { ScrollProgress } from '@/components/motion';
+import { CALM, ScrollProgress } from '@/components/motion';
 import { Footer } from '@/components/Footer';
 import Home from '@/pages/Home';
 import { AuthProvider } from '@/lib/auth';
@@ -30,10 +31,33 @@ function LegalBySlug() {
   return <Legal slug={slug} />;
 }
 
+// Buttery wheel/trackpad scrolling on desktop only (phones keep native touch scroll).
+let lenis: Lenis | null = null;
+function SmoothScroll() {
+  useEffect(() => {
+    if (CALM || !window.matchMedia('(pointer: fine)').matches) return;
+    lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, anchors: { offset: -80 } });
+    let id = 0;
+    const raf = (t: number) => {
+      lenis?.raf(t);
+      id = requestAnimationFrame(raf);
+    };
+    id = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(id);
+      lenis?.destroy();
+      lenis = null;
+    };
+  }, []);
+  return null;
+}
+
 function ScrollTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    if (hash) return;
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname, hash]);
   return null;
 }
@@ -41,19 +65,21 @@ function ScrollTop() {
 export default function App() {
   const location = useLocation();
   return (
+    // Light transform/opacity motion everywhere; heavy effects (blur, parallax) are off on phones via CALM.
+    <MotionConfig reducedMotion="user">
     <AuthProvider>
+      <SmoothScroll />
       <ScrollTop />
       <ScrollProgress />
       <Nav />
       <main>
         <Suspense fallback={<div className="min-h-screen" />}>
-          <AnimatePresence mode="wait">
+          {/* Quick fade only — no waiting for the old page to fade out first. */}
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
           <Routes location={location}>
             <Route path="/" element={<Home />} />
@@ -78,10 +104,10 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
           </motion.div>
-          </AnimatePresence>
         </Suspense>
       </main>
       <Footer />
     </AuthProvider>
+    </MotionConfig>
   );
 }

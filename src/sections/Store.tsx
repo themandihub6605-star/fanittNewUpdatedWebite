@@ -14,12 +14,15 @@ function Loop({ ms, children }: { ms: number; children: (run: number) => ReactNo
   const [run, setRun] = useState(0);
   useEffect(() => {
     if (!inView) return;
+    // Replay from the start each time the card comes on screen, then keep looping.
+    setRun((r) => r + 1);
     const t = window.setInterval(() => setRun((r) => r + 1), ms);
     return () => window.clearInterval(t);
   }, [inView, ms]);
+  // Always mounted, so the card is never an empty box while scrolling in.
   return (
     <div ref={ref} className="relative h-full w-full">
-      {inView ? <div key={run} className="h-full w-full">{children(run)}</div> : null}
+      <div key={run} className="h-full w-full">{children(run)}</div>
     </div>
   );
 }
@@ -75,7 +78,7 @@ function CallVisual() {
   return (
     <Loop ms={11000}>
       {() => (
-        <div className="relative h-full overflow-hidden bg-[linear-gradient(140deg,#FF8A3D,#EC2A78_60%,#5B21B6)]">
+        <div className="relative h-full overflow-hidden bg-[linear-gradient(140deg,#FF8A3D,#E23D0B_60%,#9A2A06)]">
           <span className="absolute -left-6 -top-6 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 ring-4 ring-white/25 backdrop-blur">
@@ -126,7 +129,7 @@ function LiveVisual() {
   return (
     <Loop ms={8000}>
       {() => (
-        <div className="relative h-full overflow-hidden bg-[linear-gradient(160deg,#5B21B6,#EC2A78_55%,#FF8A3D)]">
+        <div className="relative h-full overflow-hidden bg-[linear-gradient(160deg,#9A2A06,#E23D0B_55%,#FF8A3D)]">
           <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/20 blur-3xl" />
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/20 ring-4 ring-white/25 backdrop-blur">
@@ -149,7 +152,7 @@ function LiveVisual() {
                 initial={{ scale: 0, x: -10 }}
                 animate={{ scale: 1, x: 0 }}
                 transition={{ delay: 0.6 + i * 0.7, ...springy }}
-                className={cn('flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-[#EC2A78] bg-gradient-to-br', ['from-[#FFB020] to-[#FF5A1F]', 'from-[#0EA5E9] to-[#22C55E]', 'from-[#8B5CF6] to-[#EC2A78]', 'from-white to-white/70'][i])}
+                className={cn('flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-[#E23D0B] bg-gradient-to-br', ['from-[#FFB020] to-[#FF5A1F]', 'from-[#0EA5E9] to-[#22C55E]', 'from-[#FF8A3D] to-[#E23D0B]', 'from-white to-white/70'][i])}
               >
                 <UserRound size={14} className={i === 3 ? 'text-ink' : 'text-white'} />
               </motion.span>
@@ -164,7 +167,7 @@ function LiveVisual() {
               transition={{ delay: 0.4 + i * 0.65, duration: 2.6, ease: 'easeOut' }}
               className="absolute bottom-6 right-5"
             >
-              <Heart size={20 + (i % 3) * 4} fill={i % 3 === 0 ? '#ffffff' : '#FF3D6E'} className={i % 3 === 0 ? 'text-white' : 'text-[#FF3D6E]'} />
+              <Heart size={20 + (i % 3) * 4} fill={i % 3 === 0 ? '#ffffff' : '#FF6A1F'} className={i % 3 === 0 ? 'text-white' : 'text-[#FF6A1F]'} />
             </motion.span>
           ))}
         </div>
@@ -189,7 +192,7 @@ function ProductVisual() {
           >
             {/* front: the product */}
             <div className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl bg-white shadow-xl [backface-visibility:hidden]">
-              <div className="relative flex flex-1 items-center justify-center bg-[linear-gradient(140deg,#FFB020,#FF5A1F_60%,#EC2A78)]">
+              <div className="relative flex flex-1 items-center justify-center bg-[linear-gradient(140deg,#FFB020,#FF5A1F_60%,#E23D0B)]">
                 <BookOpen size={34} className="text-white" />
                 <span className="absolute left-2 top-2 rounded-full bg-black/25 px-2 py-0.5 text-[9.5px] font-bold text-white">E-book</span>
               </div>
@@ -243,12 +246,12 @@ function FanBoxVisual() {
               initial={{ y: 0, rotate: 0 }}
               animate={{ y: [0, 0, -34, -30], rotate: [0, 0, -16, -12], x: [0, 0, -8, -6] }}
               transition={{ duration: 1.6, times: [0, 0.7, 0.85, 1], delay: 0 }}
-              className="absolute -top-5 left-1/2 z-10 h-6 w-[108px] -translate-x-1/2 rounded-lg bg-[linear-gradient(90deg,#FF5A1F,#EC2A78)] shadow-lg"
+              className="absolute -top-5 left-1/2 z-10 h-6 w-[108px] -translate-x-1/2 rounded-lg bg-[linear-gradient(90deg,#FF5A1F,#E23D0B)] shadow-lg"
             >
               <span className="absolute left-1/2 top-0 h-full w-4 -translate-x-1/2 bg-[#FFB020]" />
             </motion.div>
             {/* box */}
-            <motion.div animate={{ rotate: [0, -4, 4, -3, 3, 0, 0] }} transition={{ duration: 1, times: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 1], delay: 0.1 }} className="relative h-[72px] w-[96px] overflow-hidden rounded-b-xl rounded-t-md bg-[linear-gradient(160deg,#FF7A2F,#E0336A)] shadow-[0_20px_40px_-16px_rgba(255,90,31,0.8)]">
+            <motion.div animate={{ rotate: [0, -4, 4, -3, 3, 0, 0] }} transition={{ duration: 1, times: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 1], delay: 0.1 }} className="relative h-[72px] w-[96px] overflow-hidden rounded-b-xl rounded-t-md bg-[linear-gradient(160deg,#FF7A2F,#D9480F)] shadow-[0_20px_40px_-16px_rgba(255,90,31,0.8)]">
               <span className="absolute left-1/2 top-0 h-full w-4 -translate-x-1/2 bg-[#FFB020]" />
             </motion.div>
           </div>
@@ -383,7 +386,7 @@ export function Store() {
   return (
     <section className="px-3 sm:px-5">
       <motion.div ref={ref} style={{ scale: cardScale, borderRadius: radius }} className="grain relative mx-auto max-w-[1400px] overflow-hidden bg-night py-14 text-white lg:py-16">
-        <motion.div style={{ opacity: glow }} className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.45),rgba(236,42,120,0.25)_55%,transparent)] blur-[60px]" />
+        <motion.div style={{ opacity: glow }} className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,90,31,0.45),rgba(226,61,11,0.25)_55%,transparent)] blur-[60px]" />
 
         <div className="page relative">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

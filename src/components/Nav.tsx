@@ -42,7 +42,7 @@ export function Nav() {
           className={cn(
             'mx-auto flex h-16 max-w-page items-center justify-between rounded-[22px] pl-5 pr-2.5 transition-all duration-500 sm:pl-6',
             scrolled || open
-              ? 'border border-ink/[0.06] bg-white/80 shadow-[0_10px_40px_-18px_rgba(14,22,48,0.25)] backdrop-blur-xl'
+              ? 'border border-ink/[0.06] bg-white/[0.97] shadow-[0_10px_40px_-18px_rgba(14,22,48,0.25)] backdrop-blur-xl sm:bg-white/80'
               : 'border border-transparent bg-transparent',
           )}
         >
@@ -55,7 +55,7 @@ export function Nav() {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'relative rounded-full px-4 py-2 text-[14.5px] font-semibold transition-all duration-300',
+                    'relative whitespace-nowrap rounded-full px-3 py-2 text-[14.5px] font-semibold transition-all duration-300 xl:px-4',
                     isActive ? 'text-flame' : 'text-ink-soft hover:bg-ink/[0.04] hover:text-ink',
                   )
                 }
@@ -73,7 +73,7 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <Link
               to="/contact"
-              className="hidden rounded-full px-4 py-2.5 text-[14.5px] font-semibold text-ink-soft transition-colors hover:text-ink md:inline-flex"
+              className="hidden whitespace-nowrap rounded-full px-3 py-2.5 text-[14.5px] font-semibold text-ink-soft transition-colors hover:text-ink md:inline-flex"
             >
               Contact
             </Link>
@@ -92,7 +92,7 @@ export function Nav() {
             ) : (
               <Link
                 to={loginTo}
-                className="inline-flex h-11 items-center gap-1.5 rounded-[14px] border border-ink/10 bg-white/70 px-4 text-[14.5px] font-bold text-ink transition-colors hover:border-ink/20"
+                className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-[14px] border border-ink/10 bg-white/70 px-4 text-[14.5px] font-bold text-ink transition-colors hover:border-ink/20"
               >
                 <LogIn size={16} /> Log in
               </Link>
@@ -102,7 +102,7 @@ export function Nav() {
                 href={SITE.playStore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flame-bg group relative inline-flex h-11 items-center overflow-hidden rounded-[14px] px-5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(255,90,31,0.8)]"
+                className="flame-bg group relative inline-flex h-11 items-center overflow-hidden whitespace-nowrap rounded-[14px] px-5 text-[14.5px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(255,90,31,0.8)]"
               >
                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                 <span className="relative">Download app</span>

@@ -52,7 +52,7 @@ function BigWord() {
   const my = useMotionValue(50);
   const sx = useSpring(mx, { stiffness: 120, damping: 20 });
   const sy = useSpring(my, { stiffness: 120, damping: 20 });
-  const fill = useMotionTemplate`radial-gradient(420px circle at ${sx}% ${sy}%, #FFB020 0%, #FF5A1F 30%, #EC2A78 55%, rgba(236,42,120,0) 75%)`;
+  const fill = useMotionTemplate`radial-gradient(420px circle at ${sx}% ${sy}%, #FFB020 0%, #FF5A1F 30%, #E23D0B 55%, rgba(226,61,11,0) 75%)`;
 
   // Rises in as it scrolls into view.
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });

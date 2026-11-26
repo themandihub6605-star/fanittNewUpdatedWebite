@@ -121,7 +121,7 @@ function Props({ step }: { step: number }) {
             {[0, 1, 2].map((i) => (
               <Float key={i} className={['left-[5%] top-[18%]', 'right-[5%] top-[42%]', 'left-[6%] bottom-[20%]'][i]} delay={0.4 + i * 0.4}>
                 <div className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white py-1.5 pl-1.5 pr-3 text-ink shadow-[0_20px_40px_-18px_rgba(0,0,0,0.75)]">
-                  <span className={cn('flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br text-white', ['from-[#FF6A1F] to-[#EC2A78]', 'from-[#8B5CF6] to-[#EC2A78]', 'from-[#0EA5E9] to-[#22C55E]'][i])}>
+                  <span className={cn('flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br text-white', ['from-[#FF6A1F] to-[#E23D0B]', 'from-[#FF8A3D] to-[#E23D0B]', 'from-[#0EA5E9] to-[#22C55E]'][i])}>
                     <UserRound size={15} />
                   </span>
                   <span className="flex items-center gap-1 text-[12px] font-bold">
@@ -207,7 +207,7 @@ function Stage({ step, className, phoneClass }: { step: number; className?: stri
         animate={{
           background: [
             'radial-gradient(60% 50% at 30% 30%, rgba(255,90,31,0.55), transparent 70%)',
-            'radial-gradient(60% 50% at 70% 40%, rgba(236,42,120,0.5), transparent 70%)',
+            'radial-gradient(60% 50% at 70% 40%, rgba(226,61,11,0.5), transparent 70%)',
             'radial-gradient(60% 50% at 40% 70%, rgba(255,176,32,0.4), transparent 70%)',
             'radial-gradient(60% 50% at 30% 30%, rgba(255,90,31,0.55), transparent 70%)',
           ],
@@ -232,7 +232,7 @@ function Stage({ step, className, phoneClass }: { step: number; className?: stri
           transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
           className="absolute inset-0 rounded-full"
           style={{
-            background: 'conic-gradient(from 0deg, rgba(255,90,31,0.9), rgba(255,176,32,0.6), rgba(236,42,120,0.9), transparent 70%, rgba(255,90,31,0.9))',
+            background: 'conic-gradient(from 0deg, rgba(255,90,31,0.9), rgba(255,176,32,0.6), rgba(226,61,11,0.9), transparent 70%, rgba(255,90,31,0.9))',
             WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))',
             mask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))',
           }}

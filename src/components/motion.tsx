@@ -5,16 +5,27 @@ import { cn } from './cn';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
+/**
+ * Phones (and anyone who asked for less motion): light site — no blur
+ * animations, no endless movement, no scroll-linked effects. Desktop keeps
+ * the full animations. Read once at start-up.
+ */
+export const CALM =
+  typeof window !== 'undefined' && window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches;
+
 type RevealFrom = 'up' | 'down' | 'left' | 'right' | 'scale' | 'blur';
 
-const OFFSET: Record<RevealFrom, Record<string, number | string>> = {
-  up: { y: 48 },
-  down: { y: -48 },
-  left: { x: -56 },
-  right: { x: 56 },
-  scale: { scale: 0.92 },
-  blur: { y: 24, filter: 'blur(12px)' },
-};
+// Phones: shorter moves (feels snappy), never blur.
+const OFFSET: Record<RevealFrom, Record<string, number | string>> = CALM
+  ? { up: { y: 22 }, down: { y: -22 }, left: { x: -24 }, right: { x: 24 }, scale: { scale: 0.96 }, blur: { y: 18 } }
+  : {
+      up: { y: 48 },
+      down: { y: -48 },
+      left: { x: -56 },
+      right: { x: 56 },
+      scale: { scale: 0.92 },
+      blur: { y: 24, filter: 'blur(12px)' },
+    };
 
 /** Fades a block in as it scrolls into view. */
 export function Reveal({
@@ -38,9 +49,9 @@ export function Reveal({
     <motion.div
       className={className}
       initial={{ opacity: 0, ...OFFSET[from] }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)' }}
-      viewport={{ once, amount }}
-      transition={{ duration, delay, ease: EASE }}
+      whileInView={CALM ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)' }}
+      viewport={{ once, amount: CALM ? 0.1 : amount }}
+      transition={{ duration: CALM ? Math.min(duration, 0.55) : duration, delay: CALM ? Math.min(delay, 0.12) : delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -48,10 +59,12 @@ export function Reveal({
 }
 
 const staggerParent: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } };
-const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 36, filter: 'blur(8px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE } },
-};
+const staggerChild: Variants = CALM
+  ? { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }
+  : {
+      hidden: { opacity: 0, y: 36, filter: 'blur(8px)' },
+      show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE } },
+    };
 
 /** Children marked with <StaggerItem> appear one after another. */
 export function Stagger({ children, className, as = 'div', amount = 0.2 }: { children: ReactNode; className?: string; as?: 'div' | 'ul' | 'ol'; amount?: number }) {
@@ -185,6 +198,11 @@ export function Spotlight({
 
 /** Moves its child up/down a little while the page scrolls past it. */
 export function Parallax({ children, distance = 60, className }: { children: ReactNode; distance?: number; className?: string }) {
+  if (CALM) return <div className={className}>{children}</div>;
+  return <ParallaxInner distance={distance} className={className}>{children}</ParallaxInner>;
+}
+
+function ParallaxInner({ children, distance, className }: { children: ReactNode; distance: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);

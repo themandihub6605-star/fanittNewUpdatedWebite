@@ -33,7 +33,7 @@ export function BrandMark({ size = 20 }: { size?: number }) {
 export function Cover({ className = '', icon = 'scissors' }: { className?: string; icon?: 'scissors' | 'film' | 'none' }) {
   const Icon = icon === 'film' ? Film : icon === 'none' ? null : Scissors;
   return (
-    <span className={`relative flex items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#FF8A3D_0%,#FF3D6E_55%,#B4237A_100%)] text-white ${className}`}>
+    <span className={`relative flex items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#FF8A3D_0%,#FF6A1F_55%,#C2410C_100%)] text-white ${className}`}>
       <span className="absolute -left-1/4 -top-1/4 h-3/4 w-3/4 rounded-full bg-white/25 blur-xl" />
       <span className="absolute -bottom-1/3 -right-1/4 h-3/4 w-3/4 rounded-full bg-[#FFB020]/40 blur-xl" />
       <Sparkles className="absolute right-[14%] top-[14%] h-[18%] w-[18%] text-white/80" />
@@ -100,7 +100,7 @@ function CampaignCard({ children }: { children?: ReactNode }) {
 }
 
 function Avatar({ i, size = 32 }: { i: number; size?: number }) {
-  const g = ['from-[#FF6A1F] to-[#EC2A78]', 'from-[#8B5CF6] to-[#EC2A78]', 'from-[#0EA5E9] to-[#22C55E]', 'from-[#FFB020] to-[#FF5A1F]'][i % 4];
+  const g = ['from-[#FF6A1F] to-[#E23D0B]', 'from-[#FF8A3D] to-[#E23D0B]', 'from-[#0EA5E9] to-[#22C55E]', 'from-[#FFB020] to-[#FF5A1F]'][i % 4];
   return (
     <span className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${g} text-white ring-2 ring-white`} style={{ width: size, height: size }}>
       <UserRound size={size * 0.5} />
@@ -228,7 +228,7 @@ function Confetti({ delay }: { delay: number }) {
         x: (Math.random() - 0.5) * 280,
         y: -(90 + Math.random() * 220),
         r: Math.random() * 720 - 360,
-        c: ['#FF5A1F', '#EC2A78', '#FFB020', '#22C55E', '#0EA5E9', '#8B5CF6'][i % 6],
+        c: ['#FF5A1F', '#E23D0B', '#FFB020', '#22C55E', '#0EA5E9', '#FF8A3D'][i % 6],
         w: 5 + Math.random() * 5,
         d: 1 + Math.random() * 0.8,
       })),
@@ -287,8 +287,8 @@ function PostScene() {
         <div className="mt-auto pb-4">
           <Pressed at={2.6} className="relative">
             <motion.div
-              initial={{ background: 'linear-gradient(120deg,#FF6A1F,#EC2A78)' }}
-              animate={{ background: ['linear-gradient(120deg,#FF6A1F,#EC2A78)', 'linear-gradient(120deg,#FF6A1F,#EC2A78)', 'linear-gradient(120deg,#16A34A,#22C55E)'] }}
+              initial={{ background: 'linear-gradient(120deg,#FF6A1F,#E23D0B)' }}
+              animate={{ background: ['linear-gradient(120deg,#FF6A1F,#E23D0B)', 'linear-gradient(120deg,#FF6A1F,#E23D0B)', 'linear-gradient(120deg,#16A34A,#22C55E)'] }}
               transition={{ delay: 2.7, duration: 0.4, times: [0, 0.01, 1] }}
               className="relative flex h-11 items-center justify-center overflow-hidden rounded-2xl text-[13px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(255,90,31,0.9)]"
             >

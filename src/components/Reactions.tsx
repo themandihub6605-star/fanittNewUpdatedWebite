@@ -4,8 +4,8 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 import { Flame, Gift, Heart, MessageCircle, Star } from 'lucide-react';
 
 const KINDS = [
-  { icon: Heart, color: '#EC2A78', fill: true },
-  { icon: Heart, color: '#FF3D5A', fill: true },
+  { icon: Heart, color: '#E23D0B', fill: true },
+  { icon: Heart, color: '#FF4F1A', fill: true },
   { icon: MessageCircle, color: '#0E1630', fill: false },
   { icon: Star, color: '#FFB020', fill: true },
   { icon: Gift, color: '#FF5A1F', fill: false },

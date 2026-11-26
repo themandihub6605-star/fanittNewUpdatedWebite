@@ -29,9 +29,9 @@ import { cn } from '@/components/cn';
 /* ---------- look of each role ---------- */
 
 const LOOK: Record<RoleKey, { icon: LucideIcon; bg: string; glow: string; chip: string }> = {
-  creators: { icon: Sparkles, bg: 'from-[#FF6A1F] via-[#FF3D5A] to-[#EC2A78]', glow: 'rgba(255,176,32,0.55)', chip: 'text-[#FF5A1F]' },
-  brands: { icon: Building2, bg: 'from-[#0E1630] via-[#1B2552] to-[#2B1E5C]', glow: 'rgba(255,90,31,0.5)', chip: 'text-[#0E1630]' },
-  fans: { icon: Heart, bg: 'from-[#EC2A78] via-[#B4237A] to-[#5B21B6]', glow: 'rgba(255,120,180,0.55)', chip: 'text-[#EC2A78]' },
+  creators: { icon: Sparkles, bg: 'from-[#FF6A1F] via-[#FF4F1A] to-[#E23D0B]', glow: 'rgba(255,176,32,0.55)', chip: 'text-[#FF5A1F]' },
+  brands: { icon: Building2, bg: 'from-[#0E1630] via-[#1B2552] to-[#16204A]', glow: 'rgba(255,90,31,0.5)', chip: 'text-[#0E1630]' },
+  fans: { icon: Heart, bg: 'from-[#E23D0B] via-[#C2410C] to-[#9A2A06]', glow: 'rgba(255,170,110,0.55)', chip: 'text-[#E23D0B]' },
   agencies: { icon: Users, bg: 'from-[#FFB020] via-[#FF7A2F] to-[#FF5A1F]', glow: 'rgba(255,255,255,0.45)', chip: 'text-[#E8430A]' },
 };
 

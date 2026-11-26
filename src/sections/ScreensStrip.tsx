@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { SCREENS, SCROLLS } from '@/config/site';
 import { Phone } from '@/components/Phone';
-import { Reveal, RevealWords } from '@/components/motion';
+import { CALM, Reveal, RevealWords } from '@/components/motion';
 
 const LIST = [
   { src: SCREENS.home, alt: 'Home', line: 'Your store, brands and campaigns in one place', scroll: SCROLLS.home as { src: string; nav?: string } | undefined },
@@ -21,7 +21,7 @@ const spring = { type: 'spring', stiffness: 260, damping: 24 } as const;
 /** The back of the phone, seen while it spins. */
 function PhoneBack({ title, line }: { title: string; line: string }) {
   return (
-    <div className="absolute inset-0 overflow-hidden rounded-[13%/6%] bg-[linear-gradient(155deg,#FF6A1F_0%,#FF3D5A_38%,#EC2A78_62%,#0A0F24_100%)] shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.18)]">
+    <div className="absolute inset-0 overflow-hidden rounded-[13%/6%] bg-[linear-gradient(155deg,#FF6A1F_0%,#FF4F1A_38%,#E23D0B_62%,#0A0F24_100%)] shadow-[inset_0_0_0_1.5px_rgba(255,255,255,0.18)]">
       {/* sheen that sweeps across the back */}
       <motion.span
         aria-hidden
@@ -110,7 +110,7 @@ function ScreenCard({
       },
     });
   };
-  const glow = useMotionTemplate`radial-gradient(60% 50% at ${gx}% ${gy}%, rgba(255,90,31,0.75), rgba(236,42,120,0.45) 45%, transparent 75%)`;
+  const glow = useMotionTemplate`radial-gradient(60% 50% at ${gx}% ${gy}%, rgba(255,90,31,0.75), rgba(226,61,11,0.45) 45%, transparent 75%)`;
 
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse' || !ref.current) return;
@@ -185,7 +185,7 @@ function ScreenCard({
           animate={{ scale: 1, opacity: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
           style={{ left: r.x - 160, top: r.y - 160 }}
-          className="pointer-events-none absolute z-30 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.55),rgba(236,42,120,0.35)_45%,transparent_70%)]"
+          className="pointer-events-none absolute z-30 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.55),rgba(226,61,11,0.35)_45%,transparent_70%)]"
         />
       ))}
 
@@ -244,7 +244,7 @@ function Lightbox({ index, onClose, onGo }: { index: number; onClose: () => void
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed inset-0 z-[90] flex items-center justify-center overflow-hidden bg-night/75 px-4 backdrop-blur-xl"
+      className="fixed inset-0 z-[90] flex items-center justify-center overflow-hidden bg-night/[0.96] px-4 backdrop-blur-xl sm:bg-night/75"
       onClick={onClose}
     >
       {/* colour light behind the phone */}
@@ -253,7 +253,7 @@ function Lightbox({ index, onClose, onGo }: { index: number; onClose: () => void
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.55),rgba(236,42,120,0.35)_45%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.55),rgba(226,61,11,0.35)_45%,transparent_70%)] blur-3xl"
       />
 
       <button
@@ -353,6 +353,26 @@ function Lightbox({ index, onClose, onGo }: { index: number; onClose: () => void
   );
 }
 
+/**
+ * Phones: a simple row you swipe with your finger (snaps to each screen),
+ * tap a screen to open it full size. No spinning, no endless sliding.
+ */
+function MobileStrip({ onOpen }: { onOpen: (i: number) => void }) {
+  return (
+    <div className="mt-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 pt-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {LIST.map((s, i) => (
+        <button key={s.alt} type="button" onClick={() => onOpen(i)} className="w-[60vw] max-w-[240px] shrink-0 snap-center text-left">
+          <Phone src={s.src} alt={s.alt} />
+          <p className="mt-3 text-center text-[15px] font-bold text-ink">{s.alt}</p>
+          <p className="mx-auto mt-0.5 max-w-[90%] text-center text-[12.5px] leading-snug text-ink-mute">{s.line}</p>
+        </button>
+      ))}
+      {/* a little space after the last screen so it can snap to the centre */}
+      <span aria-hidden className="w-1 shrink-0" />
+    </div>
+  );
+}
+
 /** An endless row of real app screens that also slides with the scroll. Pauses on hover. */
 export function ScreensStrip() {
   const ref = useRef<HTMLElement>(null);
@@ -363,13 +383,20 @@ export function ScreensStrip() {
   const row = [...LIST, ...LIST];
 
   return (
-    <section ref={ref} aria-label="Screens from the Fanitt app" className="overflow-hidden py-16 lg:py-20">
+    <section ref={ref} aria-label="Screens from the Fanitt app" className="overflow-hidden py-12 sm:py-16 lg:py-20">
       <div className="page -mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <RevealWords text="A look inside the app." className="text-[34px] font-extrabold leading-[1.02] sm:text-[44px]" />
         <Reveal delay={0.2}>
-          <p className="max-w-sm text-[15.5px] text-ink-soft">Real screens from the Fanitt app. Point at a screen to spin it, click to see it full size.</p>
+          <p className="max-w-sm text-[15.5px] text-ink-soft">
+            {CALM
+              ? 'Real screens from the Fanitt app. Swipe to see more, tap a screen to see it full size.'
+              : 'Real screens from the Fanitt app. Point at a screen to spin it, click to see it full size.'}
+          </p>
         </Reveal>
       </div>
+      {CALM ? (
+        <MobileStrip onOpen={setOpened} />
+      ) : (
       <motion.div style={{ x }} className="relative [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         <div
           className="flex w-max animate-marquee items-start gap-6 py-20 sm:gap-10"
@@ -393,6 +420,7 @@ export function ScreensStrip() {
           ))}
         </div>
       </motion.div>
+      )}
       <AnimatePresence>{opened !== null && <Lightbox index={opened} onClose={() => setOpened(null)} onGo={setOpened} />}</AnimatePresence>
     </section>
   );

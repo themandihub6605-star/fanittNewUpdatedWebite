@@ -1,6 +1,7 @@
 // File: src/sections/HeroBackdrop.tsx  (fanitt-website)
 import { motion } from 'framer-motion';
 import { Gift, Heart, Mic, Star, Video } from 'lucide-react';
+import { CALM } from '@/components/motion';
 
 /**
  * The scene behind the hero phones: drifting colour blobs, a slowly turning
@@ -10,7 +11,7 @@ import { Gift, Heart, Mic, Star, Video } from 'lucide-react';
 
 const BLOBS = [
   { c: '#FF5A1F', size: '70%', x: ['-8%', '10%', '-4%', '-8%'], y: ['-6%', '6%', '12%', '-6%'], top: '6%', left: '10%', d: 18 },
-  { c: '#EC2A78', size: '60%', x: ['8%', '-10%', '4%', '8%'], y: ['10%', '-4%', '-10%', '10%'], top: '30%', left: '38%', d: 22 },
+  { c: '#E23D0B', size: '60%', x: ['8%', '-10%', '4%', '8%'], y: ['10%', '-4%', '-10%', '10%'], top: '30%', left: '38%', d: 22 },
   { c: '#FFB020', size: '46%', x: ['0%', '12%', '-8%', '0%'], y: ['0%', '-10%', '8%', '0%'], top: '48%', left: '6%', d: 20 },
 ];
 
@@ -50,7 +51,29 @@ const SPARKS = [
   { top: '60%', left: '58%', s: 3, d: 2.8 },
 ];
 
+/** Phones: the same warm glow and ring, painted once — no blur filter, nothing moving. */
+function StillBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-[-14%]">
+      <span
+        className="absolute inset-0"
+        style={{ background: 'radial-gradient(closest-side at 46% 48%, rgba(255,90,31,0.42), rgba(255,176,32,0.2) 55%, rgba(255,176,32,0) 78%)' }}
+      />
+      <span
+        className="absolute left-1/2 top-1/2 aspect-square w-[84%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{
+          background: 'conic-gradient(from 0deg, #FF5A1F, #FFB020, #E23D0B, rgba(255,90,31,0) 70%, #FF5A1F)',
+          WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
+          mask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
+        }}
+      />
+      <span className="absolute left-1/2 top-1/2 aspect-square w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-white/60 via-white/10 to-white/0 ring-1 ring-white/70" />
+    </div>
+  );
+}
+
 export function HeroBackdrop() {
+  if (CALM) return <StillBackdrop />;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-[-14%] sm:inset-[-12%]">
       {/* drifting colour */}
@@ -69,7 +92,7 @@ export function HeroBackdrop() {
         <motion.span
           className="absolute inset-0 rounded-full"
           style={{
-            background: 'conic-gradient(from 0deg, #FF5A1F, #FFB020, #EC2A78, rgba(255,90,31,0) 70%, #FF5A1F)',
+            background: 'conic-gradient(from 0deg, #FF5A1F, #FFB020, #E23D0B, rgba(255,90,31,0) 70%, #FF5A1F)',
             WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
             mask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
           }}
@@ -87,7 +110,7 @@ export function HeroBackdrop() {
       {/* icons travelling on the outer orbit (radius = half of 94%) */}
       <div className="absolute left-1/2 top-1/2 aspect-square w-[94%] -translate-x-1/2 -translate-y-1/2">
         <div className="absolute inset-0">
-          <OrbitIcon icon={Heart} angle={200} dur={40} tint="#EC2A78" />
+          <OrbitIcon icon={Heart} angle={200} dur={40} tint="#E23D0B" />
           <OrbitIcon icon={Star} angle={320} dur={40} tint="#FFB020" />
           <OrbitIcon icon={Gift} angle={80} dur={40} tint="#FF5A1F" />
         </div>

@@ -8,7 +8,7 @@ export default {
         paper: '#FFFAF6',
         sand: '#F6EEE7',
         flame: { DEFAULT: '#FF5A1F', deep: '#E8430A', soft: '#FFE6DA' },
-        rose: { DEFAULT: '#EC2A78', soft: '#FDE3EE' },
+        rose: { DEFAULT: '#E23D0B', soft: '#FFE4D6' },
         sun: '#FFB020',
         night: { DEFAULT: '#0A0F24', 2: '#121935', line: '#232B4D' },
       },

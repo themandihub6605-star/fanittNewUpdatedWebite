@@ -105,7 +105,7 @@ function GlassGlare({ glare }: { glare: Glare }) {
   const angle = useTransform(glare.x, [0, 100], [100, 160]);
   const streak = useMotionTemplate`linear-gradient(${angle}deg, transparent 30%, rgba(255,255,255,0.32) 45%, rgba(255,255,255,0.05) 52%, transparent 60%)`;
   const edgeAngle = useTransform(glare.x, [0, 100], [0, 360]);
-  const edge = useMotionTemplate`conic-gradient(from ${edgeAngle}deg, rgba(255,90,31,0.55), rgba(255,176,32,0.45), rgba(90,200,255,0.45), rgba(236,42,120,0.55), rgba(255,90,31,0.55))`;
+  const edge = useMotionTemplate`conic-gradient(from ${edgeAngle}deg, rgba(255,90,31,0.55), rgba(255,176,32,0.45), rgba(90,200,255,0.45), rgba(226,61,11,0.55), rgba(255,90,31,0.55))`;
   return (
     <>
       <motion.span aria-hidden style={{ background: shine }} className="pointer-events-none absolute inset-0 z-10 mix-blend-overlay" />

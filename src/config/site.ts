@@ -22,6 +22,12 @@ export const SITE = {
   ],
 } as const;
 
+/** Top-of-page hero video (Mixkit free licence). Swap to our own hosted file later. */
+export const HERO_VIDEO = {
+  src: 'https://assets.mixkit.co/videos/50405/50405-720.mp4',
+  poster: 'https://assets.mixkit.co/videos/50405/50405-thumb-720-0.jpg',
+} as const;
+
 export const SCREENS = {
   home: '/screens/home.webp',
   feed: '/screens/feed.webp',
